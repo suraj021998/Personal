@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Forever ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 15px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .yes {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .no {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255,255,255,0.7);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-48%, -50%) rotate(5deg); }
+            50% { transform: translate(-52%, -50%) rotate(-5deg); }
+            75% { transform: translate(-48%, -50%) rotate(5deg); }
+            100% { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dear Arati ❤️<br>Will you be my Valentine? 💍</h1>
+
+    <button class="yes" onclick="goToYes()">Yes 💖</button>
+    <button class="no" id="noBtn">No 😢</button>
+
+    <div class="popup" id="popup">
+        😡 This is not the correct option! <br>
+        God is watching you! 😜💘<br><br>
+        <button onclick="closePopup()">Okay okay 😅</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", function() {
+            noBtn.style.top = Math.random() * 80 + "%";
+            noBtn.style.left = Math.random() * 80 + "%";
+        });
+
+        noBtn.addEventListener("click", function() {
+
+    // Create Marathi message
+    const msg = document.createElement("div");
+    msg.className = "no-message";
+    msg.innerHTML = "देवाला तरी घाबर! 😜";
+    document.body.appendChild(msg);
+
+    // Remove message after animation
+    setTimeout(() => {
+        msg.remove();
+    }, 2500);
+
+    // Remove No button
+    noBtn.style.display = "none";
+});
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        function goToYes() {
+            window.location.href = "yes.html";
+        }
+
+        // Floating hearts generator
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 500);
+    </script>
+
+</body>
+</html>
+

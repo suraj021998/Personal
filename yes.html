@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Forever 💍</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 50px;
+            font-size: 45px;
+        }
+
+        img {
+            margin-top: 30px;
+            width: 300px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 25px white;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Daer Arati 💖</h1>
+    <h2> Offcourse You are my forever Valentine 💍</h2>
+    <h2>I love you endlessly ❤️</h2>
+    <h3>- ❤️ फक्त तुजा सूरज ❤️</h3>
+
+    <img src="we.jpeg" alt="Our Love">
+
+    <script>
+        setInterval(() => {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor = 
+                `hsl(${Math.random() * 360}, 100%, 70%)`;
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }, 200);
+    </script>
+
+</body>
+</html>
